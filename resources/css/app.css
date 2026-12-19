@@ -34,10 +34,11 @@ body { font-family: var(--font-isi); color: var(--color-laut); background: var(-
 @keyframes riak { to { transform: scale(7); opacity: 0; } }
 
 /* Tirai ombak saat pindah section */
-#tirai { position: fixed; inset: 0; z-index: 80; background: var(--color-samudra); transform: translateY(100%);
+#tirai { position: fixed; inset: 0; z-index: 80; background: var(--color-samudra); transform: translateY(100%); visibility: hidden;
   display: grid; place-items: center; color: #fff; font-family: var(--font-judul); font-size: 2.5rem; pointer-events: none; }
 #tirai::before { content: ''; position: absolute; left: 0; right: 0; top: -58px; height: 60px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath fill='%231d6fa3' d='M0 60V30C50 0 100 60 150 30S250 0 300 30 350 60 400 30V60Z'/%3E%3C/svg%3E") center/50% 100% repeat-x; }
+#tirai.naik, #tirai.turun { visibility: visible; }
 #tirai.naik  { transform: translateY(0); transition: transform .55s cubic-bezier(.7,0,.3,1); }
 #tirai.turun { transform: translateY(-110%); transition: transform .6s cubic-bezier(.7,0,.3,1); }
 
