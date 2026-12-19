@@ -1,5 +1,3 @@
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import * as THREE from 'three';
 import WAVES from 'vanta/dist/vanta.waves.min';
 import gsap from 'gsap';
@@ -145,15 +143,6 @@ const spy = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) $$('#menu a').forEach((a) => a.classList.toggle('text-tosca', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main section[id]').forEach((s) => spy.observe(s));
-
-/* 9. Peta */
-const el = $('#peta');
-if (el) {
-  const titik = JSON.parse(el.dataset.titik);
-  const peta = L.map(el, { scrollWheelZoom: false }).setView(titik, 14);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(peta);
-  L.circleMarker(titik, { radius: 12, color: '#0b3c5d', fillColor: '#3fb6c9', fillOpacity: .9 }).addTo(peta).bindPopup('Padukuhan Tenggang').openPopup();
-}
 
 /* 10. Latar ombak Vanta.js di hero */
 const vantaEl = $('#vanta');
