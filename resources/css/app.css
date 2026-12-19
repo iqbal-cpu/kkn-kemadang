@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-laut: #0b3c5d;
+  --color-samudra: #1d6fa3;
+  --color-tosca: #3fb6c9;
+  --color-buih: #f2fafc;
+  --color-pasir: #f3e7cc;
+  --font-judul: 'Fraunces', serif;
+  --font-isi: 'Plus Jakarta Sans', sans-serif;
+}
+
+body { font-family: var(--font-isi); color: var(--color-laut); background: var(--color-buih); overflow-x: hidden; }
+:focus-visible { outline: 3px solid var(--color-tosca); outline-offset: 3px; }
+
+/* Bentuk organik yang berubah pelan */
+.blob { animation: morf 12s ease-in-out infinite; }
+@keyframes morf {
+  0%,100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+  50%     { border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%; }
+}
+
+/* Gelembung naik di hero */
+.gelembung { position: absolute; bottom: -40px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .5);
+  background: rgb(255 255 255 / .12); animation: naik var(--d) linear infinite; animation-delay: var(--w); left: var(--x); width: var(--s); height: var(--s); }
+@keyframes naik { to { transform: translateY(-110vh) translateX(var(--g)); opacity: 0; } }
+.letus { position: absolute; border-radius: 50%; border: 2px solid rgb(255 255 255 / .7); background: rgb(255 255 255 / .2);
+  animation: letus 1.2s ease-out forwards; pointer-events: none; }
+@keyframes letus { to { transform: translate(var(--tx), var(--ty)) scale(1.4); opacity: 0; } }
+
+/* Riak air saat klik */
+.riak { position: fixed; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none; z-index: 90;
+  border: 3px solid var(--color-tosca); animation: riak .7s ease-out forwards; }
+@keyframes riak { to { transform: scale(7); opacity: 0; } }
+
+/* Tirai ombak saat pindah section */
+#tirai { position: fixed; inset: 0; z-index: 80; background: var(--color-samudra); transform: translateY(100%);
+  display: grid; place-items: center; color: #fff; font-family: var(--font-judul); font-size: 2.5rem; pointer-events: none; }
+#tirai::before { content: ''; position: absolute; left: 0; right: 0; top: -58px; height: 60px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath fill='%231d6fa3' d='M0 60V30C50 0 100 60 150 30S250 0 300 30 350 60 400 30V60Z'/%3E%3C/svg%3E") center/50% 100% repeat-x; }
+#tirai.naik  { transform: translateY(0); transition: transform .55s cubic-bezier(.7,0,.3,1); }
+#tirai.turun { transform: translateY(-110%); transition: transform .6s cubic-bezier(.7,0,.3,1); }
+
+/* Kartu: animasi masuk + hover ditangani Motion (lihat app.js) */
+.kartu { transition: box-shadow .3s; will-change: transform; }
+.kartu:hover { box-shadow: 0 20px 40px -18px rgb(11 60 93 / .45); }
+.js .kartu, .js .masuk { opacity: 0; }
+
+/* Judul muncul per kata (GSAP) */
+.js :is(h1, h2):not(.sudah) { visibility: hidden; }
+.kata { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .05em; margin: -.14em -.05em; }
+.kata-isi { display: inline-block; will-change: transform; }
+
+/* Tab */
+.tab-aktif { color: #fff; }
+.panel { animation: muncul .45s ease both; }
+@keyframes muncul { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+
+/* Jendela detail yang tumbuh dari kartu */
+#modal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 1rem; visibility: hidden;
+  background: rgb(11 60 93 / 0); transition: background .35s, visibility 0s .4s; }
+#modal.buka { visibility: visible; background: rgb(11 60 93 / .6); transition: background .35s; }
+#mKotak { transform: translate(var(--dx,0), var(--dy,0)) scale(.3); opacity: 0; transition: transform .45s cubic-bezier(.2,.9,.3,1.2), opacity .25s; }
+#modal.buka #mKotak { transform: none; opacity: 1; }
+
+.muncul { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.muncul.tampil { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .gelembung, .riak { animation: none; }
+  .muncul { opacity: 1; transform: none; transition: none; }
+  #mKotak { transition: none; }
+}
