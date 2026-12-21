@@ -34,7 +34,7 @@ class BerandaController extends Controller
                 ['nama' => 'Nama', 'jabatan' => 'Ketua RT 01'],
                 ['nama' => 'Nama', 'jabatan' => 'Ketua RT 02'],
             ],
-            'titik' => [-8.1385, 110.5990], // ganti dengan koordinat balai padukuhan
+            'titik' => [-8.0930116, 110.5702042], // ganti dengan koordinat balai padukuhan
         ]);
     }
 }
