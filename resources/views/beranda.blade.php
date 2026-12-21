@@ -30,8 +30,9 @@
 
 <main>
   {{-- HERO --}}
-  <section id="beranda" class="relative overflow-hidden text-white min-h-screen flex items-center bg-gradient-to-b from-laut via-samudra to-tosca">
-    <div id="vanta" class="absolute inset-0" aria-hidden="true"></div>
+ <section id="beranda" class="relative overflow-hidden text-white min-h-screen flex items-center" style="background:#0b3c5d">
+    <div style="position:absolute;inset:0;background-image:url('{{ asset('img/foto pantai baron.jpg') }}');background-size:cover;background-repeat:no-repeat;background-position:center 55%;" aria-hidden="true"></div>
+    <div id="gelembung" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
     <div id="gelembung" class="absolute inset-0 pointer-events-none" aria-hidden="true"></div>
     <div class="relative max-w-6xl mx-auto px-5 pt-28 pb-40">
       <p class="font-semibold text-pasir">Kelurahan Kemadang, Tanjungsari, Gunungkidul</p>
@@ -41,7 +42,7 @@
         <a href="#lokasi" class="bg-pasir text-laut font-semibold px-7 py-3.5 rounded-full hover:scale-105 active:scale-95 transition">Mulai menjelajah</a>
         <a href="#umkm" class="border border-white/70 px-7 py-3.5 rounded-full hover:bg-white/15 active:scale-95 transition">Lihat usaha warga</a>
       </div>
-      <p class="mt-10 text-sm text-white/70">Coba klik di area biru ini.</p>
+      <p class="mt-10 text-sm text-white/70">Coba klik di area foto ini.</p>
     </div>
     <svg class="absolute bottom-0 inset-x-0 w-full h-20 md:h-28" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#f2fafc" d="M0 70C180 10 360 120 540 70S900 10 1080 70s270 40 360-10V120H0Z"/>

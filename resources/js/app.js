@@ -1,5 +1,3 @@
-import * as THREE from 'three';
-import WAVES from 'vanta/dist/vanta.waves.min';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -143,27 +141,6 @@ const spy = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting) $$('#menu a').forEach((a) => a.classList.toggle('text-tosca', a.getAttribute('href') === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main section[id]').forEach((s) => spy.observe(s));
-
-/* 10. Latar ombak Vanta.js di hero */
-const vantaEl = $('#vanta');
-if (vantaEl && !tenang) {
-  WAVES({
-    el: vantaEl,
-    THREE,
-    mouseControls: true,
-    touchControls: true,
-    gyroControls: false,
-    minHeight: 200,
-    minWidth: 200,
-    scale: 1,
-    scaleMobile: 1,
-    color: 0x0b3c5d,   // warna air (laut)
-    shininess: 45,
-    waveHeight: 18,
-    waveSpeed: 0.7,
-    zoom: 0.9,
-  });
-}
 
 /* 11. Judul muncul per kata saat di-scroll (GSAP + ScrollTrigger) */
 function pecahKata(el) {
